@@ -1,0 +1,9 @@
+<h1>Вхід</h1>
+
+<form method="post">
+   {% csrf_token %}python manage.py check
+   {{ form.as_p }}
+   <button type="submit">Увійти</button>
+</form>
+
+<a href="{% url 'register' %}">Реєстрація</a>

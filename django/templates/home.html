@@ -1,0 +1,13 @@
+<h1>Головна сторінка</h1>
+
+{% if user.is_authenticated %}
+   <p>Вітаю, {{ user.username }}!</p>
+   <a href="{% url 'profile' %}">Профіль</a><br>
+   <form method="post" action="{% url 'logout' %}">
+       {% csrf_token %}
+       <button type="submit">Вийти</button>
+   </form>
+{% else %}
+   <a href="{% url 'login' %}">Увійти</a><br>
+   <a href="{% url 'register' %}">Реєстрація</a>
+{% endif %}
